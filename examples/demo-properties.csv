@@ -1,0 +1,7 @@
+title,property_type,transaction_type,wilaya,city,area_m2,price,currency,bedrooms,bathrooms,description,status
+"DEMO — شقة F3 تجريبية",apartment,sale,Blida,Beni Merad,95,14500000,DZD,3,1,"بيانات خيالية لأغراض اختبار النظام فقط.",available
+"DEMO — فيلا تجريبية",villa,sale,Blida,Blida,220,42500000,DZD,5,3,"بيانات خيالية لأغراض اختبار النظام فقط.",available
+"DEMO — قطعة أرض تجريبية",land,sale,Blida,Ouled Yaich,300,28500000,DZD,,,"بيانات خيالية لأغراض اختبار النظام فقط.",available
+"DEMO — محل تجاري تجريبي",shop,rent,Blida,Blida,45,80000,DZD,,,"بيانات خيالية لأغراض اختبار النظام فقط.",available
+"DEMO — مكتب تجريبي",office,rent,Algiers,Hydra,80,150000,DZD,,,"بيانات خيالية لأغراض اختبار النظام فقط.",available
+"DEMO — مستودع تجريبي",warehouse,rent,Blida,Boufarik,450,250000,DZD,,,"بيانات خيالية لأغراض اختبار النظام فقط.",available

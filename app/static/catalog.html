@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17212b"><title>كتالوج العقارات | وصلة عقار</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#17212b;font-family:Tahoma,Arial,sans-serif}.wrap{max-width:980px;margin:auto;padding:30px 20px}.head{background:#17212b;color:#fff;padding:28px;border-radius:17px;display:flex;align-items:center;justify-content:space-between;gap:15px}.logo{color:#d1ad7d;font-size:30px;border:1px solid #806c52;border-radius:12px;width:54px;height:54px;display:grid;place-items:center}.head h1{margin:0;font-size:23px}.head p{margin:5px 0 0;color:#bdc6cc;font-size:12px}.head small{color:#c9a575;letter-spacing:1px;direction:ltr}.intro{margin:25px 0 15px}.intro h2{font-size:19px;margin:0}.intro p{font-size:12px;color:#85919a;margin:4px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:white;border:1px solid #e6eaed;border-radius:13px;padding:18px}.card h3{font-size:15px;margin:0 0 8px}.meta{display:flex;flex-wrap:wrap;gap:7px 13px;color:#7e8a92;font-size:11px}.description{font-size:12px;color:#68757d;line-height:1.8;margin:12px 0 0}.price{font-weight:700;color:#986f42;font-size:17px;margin-top:14px;direction:rtl}.score{float:left;color:#32866b;font-size:11px;background:#eaf5f0;padding:4px 8px;border-radius:20px}.empty{margin-top:18px;padding:30px;text-align:center;color:#8b969d;background:white;border:1px dashed #dde3e7;border-radius:12px}.foot{text-align:center;color:#9aa3a9;font-size:10px;padding:25px}.error{color:#b65f55}
+    @media(max-width:650px){.grid{grid-template-columns:1fr}.head{padding:20px}.head h1{font-size:19px}}
+  </style>
+</head>
+<body><main class="wrap">
+  <header class="head"><div><small>AQARMESH · PROPERTY SELECTION</small><h1>العقارات المقترحة</h1><p>كتالوج مخصص وفق طلب البحث المسجل.</p></div><span class="logo">م</span></header>
+  <section class="intro"><h2 id="catalog-title">خيارات متوافقة مع طلبك</h2><p>تُرتب العقارات بحسب درجة التوافق مع المواصفات المسجلة.</p></section>
+  <section id="catalog" class="grid"><div class="empty">جارٍ تحميل العقارات...</div></section>
+  <footer class="foot">هذا الكتالوج أُنشئ بواسطة AQARMESH · وصلة عقار — برمجية مفتوحة المصدر</footer>
+</main>
+<script>
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const names={apartment:"شقة",villa:"فيلا",land:"أرض",shop:"محل تجاري",office:"مكتب",warehouse:"مستودع",other:"عقار آخر"};
+const tx={sale:"للبيع",rent:"للإيجار"};
+const fmt=value=>value==null?"غير محدد":new Intl.NumberFormat("ar-DZ",{maximumFractionDigits:1}).format(value);
+(async()=>{
+  const token=location.pathname.split("/").filter(Boolean).pop();
+  const root=document.querySelector("#catalog");
+  try{
+    const response=await fetch(`/api/public/${encodeURIComponent(token)}`);
+    const data=await response.json(); if(!response.ok) throw new Error(data.detail||"تعذر تحميل الكتالوج");
+    document.querySelector("#catalog-title").textContent=data.catalog_title||"خيارات متوافقة مع طلبك";
+    if(!data.matches.length){root.className="";root.innerHTML='<div class="empty">لا توجد عقارات متاحة تطابق الطلب حالياً.</div>';return;}
+    root.innerHTML=data.matches.map(item=>`<article class="card"><span class="score">توافق ${fmt(item.score)}٪</span><h3>${escapeHtml(item.title)}</h3><div class="meta"><span>${escapeHtml(names[item.property_type]||item.property_type)} · ${escapeHtml(tx[item.transaction_type]||item.transaction_type)}</span><span>${escapeHtml(item.wilaya)}${item.city?`، ${escapeHtml(item.city)}`:""}</span><span>${item.area_m2?`${fmt(item.area_m2)} م²`:"المساحة غير محددة"}</span><span>${item.bedrooms==null?"":`${fmt(item.bedrooms)} غرف`}</span></div>${item.description?`<p class="description">${escapeHtml(item.description)}</p>`:""}<div class="price">${fmt(item.price)} ${escapeHtml(item.currency||"")}</div></article>`).join("");
+  }catch(error){root.className="";root.innerHTML=`<div class="empty error">${escapeHtml(error.message)}</div>`;}
+})();
+</script></body></html>

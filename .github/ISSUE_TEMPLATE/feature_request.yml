@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest a user problem or workflow AQARMESH should support
+title: "feature: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would a useful solution look like?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Use synthetic examples only. Do not include client or personal data.

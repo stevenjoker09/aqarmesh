@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17212b">
+  <meta name="description" content="وصلة عقار — منصة مفتوحة المصدر لإدارة العقارات وطلبات العملاء ومطابقتها.">
+  <title>وصلة عقار | AQARMESH</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="AQARMESH home">
+        <span class="brand-mark">م</span>
+        <span><strong>وصلة عقار</strong><small>AQARMESH · OPEN SOURCE</small></span>
+      </a>
+      <div class="side-label">مساحة العمل</div>
+      <nav class="nav" aria-label="التنقل الرئيسي">
+        <button class="nav-item active" data-tab="overview"><span class="nav-icon">⌂</span>نظرة عامة</button>
+        <button class="nav-item" data-tab="properties"><span class="nav-icon">▦</span>العقارات</button>
+        <button class="nav-item" data-tab="clients"><span class="nav-icon">♙</span>العملاء</button>
+        <button class="nav-item" data-tab="requests"><span class="nav-icon">⌕</span>طلبات البحث</button>
+        <button class="nav-item" data-tab="matching"><span class="nav-icon">⤳</span>المطابقة الذكية</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="local-dot"></span>
+        <div><strong>نسخة محلية</strong><small>بياناتك على جهازك</small></div>
+        <span class="version">v0.1</span>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div><p class="eyebrow">منصة إدارة الوساطة العقارية</p><h1 id="page-title">نظرة عامة</h1></div>
+        <div class="top-actions"><a class="quiet-link" href="/docs" target="_blank" rel="noreferrer">توثيق API ↗</a><span class="avatar">M</span></div>
+      </header>
+
+      <section id="overview" class="page-section active">
+        <div class="welcome-row">
+          <div><span class="kicker">أهلاً بك في وصلة عقار</span><h2>حوّل الطلبات إلى فرص مناسبة.</h2><p>أدرج العقارات، سجّل احتياجات العملاء، واترك لمحرك المطابقة ترتيب الخيارات.</p></div>
+          <div class="welcome-symbol" aria-hidden="true">م</div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-label">إجمالي العقارات</span><strong id="stat-properties">—</strong><small>كل العقارات المسجلة</small><span class="stat-mark">▦</span></article>
+          <article class="stat-card"><span class="stat-label">عقارات متاحة</span><strong id="stat-available">—</strong><small>جاهزة للمطابقة</small><span class="stat-mark green">✓</span></article>
+          <article class="stat-card"><span class="stat-label">العملاء</span><strong id="stat-clients">—</strong><small>جهات الاتصال المسجلة</small><span class="stat-mark">♙</span></article>
+          <article class="stat-card"><span class="stat-label">طلبات نشطة</span><strong id="stat-requests">—</strong><small>احتياجات قيد البحث</small><span class="stat-mark">⌕</span></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><h3>ابدأ من هنا</h3><p>ثلاث خطوات لبناء قاعدة مطابقة مفيدة.</p></div></div>
+            <div class="step-list">
+              <button class="step" data-go="properties"><span>01</span><div><strong>أضف العقارات</strong><small>سجّل النوع والموقع والسعر والمساحة.</small></div><b>←</b></button>
+              <button class="step" data-go="clients"><span>02</span><div><strong>أضف العملاء</strong><small>أنشئ ملفاً لكل عميل ووسيلة تواصل.</small></div><b>←</b></button>
+              <button class="step" data-go="requests"><span>03</span><div><strong>سجّل طلب البحث</strong><small>حدد المواصفات والميزانية المطلوبة.</small></div><b>←</b></button>
+            </div>
+          </article>
+          <article class="panel note-panel"><div class="note-icon">✦</div><h3>مطابقة مفهومة، لا صندوق أسود</h3><p>يعرض وصلة عقار درجة التوافق وأسبابها: نوع العقار، المعاملة، الموقع، السعر، المساحة وعدد الغرف.</p><button class="text-button" data-go="matching">استكشف المطابقة <span>←</span></button></article>
+        </div>
+        <div class="privacy-note"><span>◈</span><p><strong>الخصوصية أولاً:</strong> هذه النسخة تعمل محلياً دون تسجيل دخول. روابط الكتالوج حالياً للمعاينة على الجهاز نفسه، وليست متاحة للعميل عن بُعد. لا تفتحها على الإنترنت قبل إضافة المصادقة وإعدادات الإنتاج.</p></div>
+      </section>
+
+      <section id="properties" class="page-section">
+        <div class="section-intro"><div><span class="kicker">قاعدة الأصول</span><h2>العقارات</h2><p>أنشئ سجلاً موحداً لكل عقار قابل للعرض.</p></div><a class="button button-secondary" href="/api/properties/export.csv">تصدير CSV ↓</a></div>
+        <div class="panel form-panel"><h3>إضافة عقار جديد</h3>
+          <form id="property-form" class="form-grid">
+            <label class="span-2">عنوان الإعلان<input name="title" required minlength="2" placeholder="شقة F3 قرب وسط المدينة"></label>
+            <label>نوع العقار<select name="property_type" required><option value="apartment">شقة</option><option value="villa">فيلا</option><option value="land">أرض</option><option value="shop">محل تجاري</option><option value="office">مكتب</option><option value="warehouse">مستودع</option><option value="other">أخرى</option></select></label>
+            <label>نوع المعاملة<select name="transaction_type" required><option value="sale">بيع</option><option value="rent">إيجار</option></select></label>
+            <label>الولاية<input name="wilaya" required placeholder="البليدة"></label><label>المدينة / البلدية<input name="city" placeholder="بني مراد"></label>
+            <label>السعر<input name="price" type="number" min="0" step="any" placeholder="مثلاً 15000000"></label><label>العملة<select name="currency"><option value="DZD">DZD</option><option value="EUR">EUR</option><option value="USD">USD</option></select></label>
+            <label>المساحة (م²)<input name="area_m2" type="number" min="0.1" step="any"></label><label>غرف النوم<input name="bedrooms" type="number" min="0" max="30"></label>
+            <label>الحمامات<input name="bathrooms" type="number" min="0" max="30"></label><label>الحالة<select name="status"><option value="available">متاح</option><option value="reserved">محجوز</option><option value="sold">مباع</option><option value="rented">مؤجر</option></select></label>
+            <label class="span-2">الوصف<textarea name="description" rows="2" placeholder="تفاصيل إضافية اختيارية"></textarea></label>
+            <div class="form-footer span-2"><span class="form-message" id="property-message"></span><button class="button button-primary" type="submit">حفظ العقار</button></div>
+          </form>
+        </div>
+        <div class="panel table-panel"><div class="panel-heading"><div><h3>سجل العقارات</h3><p id="property-count">—</p></div><input id="property-search" class="search-input" placeholder="ابحث بالعنوان أو الولاية..."></div><div class="table-wrap"><table><thead><tr><th>العقار</th><th>النوع</th><th>الموقع</th><th>السعر</th><th>المساحة</th><th>الحالة</th></tr></thead><tbody id="properties-table"><tr><td colspan="6" class="empty">لا توجد عقارات بعد.</td></tr></tbody></table></div>
+          <details class="import-box"><summary>استيراد عقارات من ملف CSV</summary><form id="import-form"><p>استخدم عناوين الأعمدة الإنجليزية نفسها الموجودة في ملف التصدير.</p><input id="csv-file" type="file" accept=".csv,text/csv" required><button class="button button-secondary" type="submit">استيراد الملف</button><span id="import-message" class="form-message"></span></form></details>
+        </div>
+      </section>
+
+      <section id="clients" class="page-section">
+        <div class="section-intro"><div><span class="kicker">إدارة العلاقات</span><h2>العملاء</h2><p>احتفظ بملفات الاتصال واربِط كل عميل بطلب أو أكثر.</p></div></div>
+        <div class="panel form-panel"><h3>إضافة عميل</h3><form id="client-form" class="form-grid">
+          <label>اسم العميل<input name="name" required minlength="2" placeholder="الاسم الكامل"></label><label>رقم الهاتف<input name="phone" placeholder="اختياري"></label>
+          <label>البريد الإلكتروني<input name="email" type="email" placeholder="name@example.com"></label><label class="span-2">ملاحظات داخلية<textarea name="notes" rows="2" placeholder="لا تظهر في كتالوج المشاركة"></textarea></label>
+          <div class="form-footer span-2"><span class="form-message" id="client-message"></span><button class="button button-primary" type="submit">حفظ العميل</button></div>
+        </form></div>
+        <div class="panel table-panel"><div class="panel-heading"><div><h3>قائمة العملاء</h3><p>يمكن إنشاء رابط كتالوج من طلب العميل.</p></div></div><div class="table-wrap"><table><thead><tr><th>الاسم</th><th>الهاتف</th><th>البريد</th><th>الطلبات</th><th>الإجراء</th></tr></thead><tbody id="clients-table"><tr><td colspan="5" class="empty">لا يوجد عملاء بعد.</td></tr></tbody></table></div></div>
+      </section>
+
+      <section id="requests" class="page-section">
+        <div class="section-intro"><div><span class="kicker">احتياجات السوق</span><h2>طلبات البحث</h2><p>سجّل ما يبحث عنه العميل وحدد حدود الميزانية والمواصفات.</p></div></div>
+        <div class="panel form-panel"><h3>إضافة طلب بحث</h3><form id="request-form" class="form-grid">
+          <label class="span-2">العميل<select name="client_id" id="request-client" required><option value="">أضف عميلاً أولاً</option></select></label>
+          <label class="span-2">عنوان الطلب<input name="title" required placeholder="شقة F3 للبيع في البليدة"></label>
+          <label>نوع العقار<select name="property_type"><option value="">غير محدد</option><option value="apartment">شقة</option><option value="villa">فيلا</option><option value="land">أرض</option><option value="shop">محل</option><option value="office">مكتب</option><option value="warehouse">مستودع</option><option value="other">أخرى</option></select></label>
+          <label>نوع المعاملة<select name="transaction_type"><option value="">غير محدد</option><option value="sale">شراء</option><option value="rent">إيجار</option></select></label>
+          <label>الولاية<input name="wilaya" placeholder="مثلاً البليدة"></label><label>المدينة / البلدية<input name="city" placeholder="اختياري"></label>
+          <label>أقل ميزانية<input name="min_price" type="number" min="0" step="any"></label><label>أعلى ميزانية<input name="max_price" type="number" min="0" step="any"></label>
+          <label>عملة الميزانية<select name="currency"><option value="DZD">DZD — دينار جزائري</option><option value="EUR">EUR — يورو</option><option value="USD">USD — دولار</option></select></label>
+          <label>أقل مساحة (م²)<input name="min_area_m2" type="number" min="0.1" step="any"></label><label>أكبر مساحة (م²)<input name="max_area_m2" type="number" min="0.1" step="any"></label>
+          <label>الحد الأدنى لغرف النوم<input name="min_bedrooms" type="number" min="0" max="30"></label><label class="span-2">ملاحظات<textarea name="notes" rows="2"></textarea></label>
+          <div class="form-footer span-2"><span class="form-message" id="request-message"></span><button class="button button-primary" type="submit">حفظ الطلب</button></div>
+        </form></div>
+        <div class="panel table-panel"><div class="panel-heading"><div><h3>الطلبات المسجلة</h3><p>اختر طلباً لعرض مطابقاته.</p></div></div><div class="table-wrap"><table><thead><tr><th>الطلب</th><th>العميل</th><th>النوع</th><th>الموقع</th><th>الميزانية</th><th>الإجراء</th></tr></thead><tbody id="requests-table"><tr><td colspan="6" class="empty">لا توجد طلبات بعد.</td></tr></tbody></table></div></div>
+      </section>
+
+      <section id="matching" class="page-section">
+        <div class="section-intro"><div><span class="kicker">محرك التوافق</span><h2>المطابقة الذكية</h2><p>ترتيب شفاف للعقارات المتاحة بحسب مواصفات كل طلب.</p></div></div>
+        <div class="panel matcher-panel"><label class="matcher-label">اختر طلب العميل<select id="matching-request"><option value="">لا توجد طلبات</option></select></label><button id="run-matching" class="button button-primary" type="button">اعرض المطابقات <span>←</span></button></div>
+        <div id="matching-results" class="match-results"><div class="empty-state"><span>⤳</span><strong>ابدأ باختيار طلب بحث</strong><p>ستظهر هنا العقارات مرتبة حسب درجة التوافق مع شرح المعايير.</p></div></div>
+      </section>
+      <footer class="footer"><span>AQARMESH · وصلة عقار</span><span>برمجية مفتوحة المصدر بترخيص MIT</span><a href="https://github.com/" target="_blank" rel="noreferrer">مستودعك على GitHub ←</a></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

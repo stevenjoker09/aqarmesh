@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use AQARMESH in research or software, please cite this project."
+title: "AQARMESH: Arabic-first open-source property and client matching"
+version: 0.1.0
+date-released: 2026-12-15
+license: MIT
+type: software
+abstract: >-
+  An Arabic-first, local-first platform for managing property listings and client
+  search requests, ranking matches with an explainable scoring engine, and sharing
+  read-only client catalogs.
